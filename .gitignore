@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.env
+
+# Virtual environments
+venv/
+.venv/
+
+# Streamlit and local artifacts
+.streamlit/
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Distribution / packaging
+*.egg-info/
+build/
+dist/
+
+# FAISS index files if regenerated locally
+*.faiss
+*.pkl

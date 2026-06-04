@@ -11,21 +11,33 @@ load_dotenv()
 
 API_KEY = os.getenv("DEEPINFRA_API_KEY")
 
-# Load embedding model
-embedding_model = HuggingFaceEmbeddings(
-    model_name="sentence-transformers/all-MiniLM-L6-v2"
-)
+# Lazy-load the embedding model and FAISS vector store so Streamlit can start
+# without importing heavy models at startup.
+_embedding_model = None
+_db = None
 
-# Load FAISS vector store
-db = FAISS.load_local(
-    "vectorstore",
-    embedding_model,
-    allow_dangerous_deserialization=True
-)
+def get_embedding_model():
+    global _embedding_model
+    if _embedding_model is None:
+        _embedding_model = HuggingFaceEmbeddings(
+            model_name="sentence-transformers/all-MiniLM-L6-v2"
+        )
+    return _embedding_model
+
+
+def get_db():
+    global _db
+    if _db is None:
+        _db = FAISS.load_local(
+            "vectorstore",
+            get_embedding_model(),
+            allow_dangerous_deserialization=True
+        )
+    return _db
 
 
 def retrieve_documents(query):
-    docs = db.similarity_search(query, k=3)
+    docs = get_db().similarity_search(query, k=3)
     return docs
 
 

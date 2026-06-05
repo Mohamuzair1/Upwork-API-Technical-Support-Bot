@@ -2,6 +2,8 @@
 
 A Streamlit-based RAG assistant for Upwork API documentation.
 
+streamlit link: https://upwork-api-technical-support-bot-kd6gef6brmextm2v5b7tiy.streamlit.app/
+
 ## Run locally
 
 1. Activate the virtual environment:
